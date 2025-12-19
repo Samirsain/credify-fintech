@@ -1,4 +1,6 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# Credify - Modern Finance Platform
+
+Credify is a modern FinTech SaaS platform focused on AI-powered digital banking, smart finance management, and secure wallet solutions with a premium, user-centric UI.
 
 ## Getting Started
 
