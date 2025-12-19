@@ -4,6 +4,20 @@ import Image from "next/image"
 import { motion } from "framer-motion"
 import { ArrowUpRight } from "lucide-react"
 import Partners from "./Partners"
+import {
+    CreditCard,
+    CreditCardBack,
+    CreditCardChip,
+    CreditCardCvv,
+    CreditCardExpiry,
+    CreditCardFlipper,
+    CreditCardFront,
+    CreditCardLogo,
+    CreditCardMagStripe,
+    CreditCardName,
+    CreditCardNumber,
+    CreditCardServiceProvider,
+} from "@/components/kibo-ui/credit-card"
 
 export default function Hero() {
     return (
@@ -82,57 +96,89 @@ export default function Hero() {
                         initial={{ opacity: 0, x: 50 }}
                         animate={{ opacity: 1, x: 0 }}
                         transition={{ duration: 1, delay: 0.2 }}
-                        className="relative lg:h-[600px] flex items-center justify-center"
+                        className="relative lg:h-[600px] flex items-center justify-center perspective-1000"
                     >
                         <div className="relative w-full max-w-md mx-auto transform hover:scale-105 transition-transform duration-500">
                             {/* Glow Effect */}
                             <div className="absolute inset-0 bg-[#D1F366]/20 blur-3xl rounded-full"></div>
 
-                            {/* Credit Card */}
-                            <div className="relative bg-gradient-to-br from-[#e4efe9] to-[#d6ded8] text-black rounded-2xl p-6 shadow-2xl w-full aspect-[1.586/1] z-20 overflow-hidden border border-white/20">
-                                {/* Card Shine Overlay */}
-                                <div className="absolute top-0 left-0 w-full h-full bg-gradient-to-br from-white/40 to-transparent pointer-events-none"></div>
+                            <CreditCard className="z-20">
+                                <CreditCardFlipper>
+                                    <CreditCardFront className="bg-gradient-to-br from-[#e4efe9] to-[#d6ded8] border border-white/20 shadow-2xl">
+                                        <div className="absolute top-0 left-0 w-full h-full bg-gradient-to-br from-white/40 to-transparent pointer-events-none" />
 
-                                {/* Card Header */}
-                                <div className="flex justify-between items-start mb-8 relative z-10">
-                                    <div>
-                                        <Image
-                                            src="/credify-logo.png"
-                                            alt="Credify"
-                                            width={110}
-                                            height={40}
-                                            className="h-9 w-auto object-contain mb-1"
-                                        />
-                                        <p className="text-[10px] uppercase tracking-wider opacity-60">Premium Account</p>
-                                    </div>
-                                    {/* WiFi Icon */}
-                                    <svg className="w-6 h-6 rotate-90 opacity-50" fill="currentColor" viewBox="0 0 24 24">
-                                        <path d="M12 3C7.46 3 3.34 4.78.29 7.67l1.42 1.42C4.08 6.74 7.84 5 12 5s7.92 1.74 10.29 4.09l1.42-1.42C20.66 4.78 16.54 3 12 3zm0 4c-3.31 0-6.31 1.37-8.45 3.55l1.42 1.42C6.67 10.3 9.22 9 12 9s5.33 1.3 7.03 2.97l1.42-1.42C18.31 8.37 15.31 7 12 7zm0 4c-2.09 0-3.98.87-5.33 2.25l1.42 1.42C9.08 13.68 10.46 13 12 13s2.92.68 3.91 1.67l1.42-1.42C16.02 11.87 14.09 11 12 11zm0 4c-.93 0-1.78.38-2.39.99l2.39 2.4 2.39-2.4c-.61-.61-1.46-.99-2.39-.99z" />
-                                    </svg>
-                                </div>
+                                        <div className="w-full h-full flex flex-col justify-between p-6 relative z-10">
+                                            <div className="flex justify-between items-start">
+                                                <Image
+                                                    src="/credify-logo.png"
+                                                    alt="Credify"
+                                                    width={100}
+                                                    height={40}
+                                                    className="h-10 w-auto object-contain"
+                                                />
+                                                <div className="text-right">
+                                                    <p className="text-xs text-gray-500 font-semibold uppercase tracking-wider">Balance</p>
+                                                    <p className="text-xl font-bold text-[#0B1215]">$24,500.00</p>
+                                                </div>
+                                            </div>
 
-                                {/* Card Number */}
-                                <div className="text-2xl font-mono tracking-widest mb-6 relative z-10">
-                                    5789 **** **** 2847
-                                </div>
+                                            <div className="flex items-center gap-4 mt-8">
+                                                <CreditCardChip className="w-12" />
+                                                <div className="rotate-90">
+                                                    <div className="flex gap-1">
+                                                        <div className="w-3 h-3 rounded-full border border-gray-400/50" />
+                                                        <div className="w-3 h-3 rounded-full border border-gray-400/50" />
+                                                    </div>
+                                                </div>
+                                            </div>
 
-                                {/* Card Footer */}
-                                <div className="flex justify-between items-end text-xs uppercase tracking-wider relative z-10">
-                                    <div>
-                                        <p className="opacity-50 mb-1">Card Holder</p>
-                                        <p className="font-semibold">samirsain</p>
-                                    </div>
-                                    <div>
-                                        <p className="opacity-50 mb-1">Expires</p>
-                                        <p className="font-semibold">04/25</p>
-                                    </div>
-                                    {/* Mastercard Circles */}
-                                    <div className="h-8 w-12 bg-black/10 rounded flex items-center justify-center">
-                                        <div className="w-6 h-6 rounded-full bg-red-500/50 -mr-3"></div>
-                                        <div className="w-6 h-6 rounded-full bg-yellow-500/50"></div>
-                                    </div>
-                                </div>
-                            </div>
+                                            <div className="space-y-6 mt-auto">
+                                                <CreditCardNumber className="text-2xl text-[#0B1215] tracking-widest">
+                                                    4532 12** **** 8896
+                                                </CreditCardNumber>
+
+                                                <div className="flex justify-between items-end">
+                                                    <div className="space-y-1">
+                                                        <p className="text-[10px] text-gray-500 uppercase tracking-widest font-semibold">Card Holder</p>
+                                                        <CreditCardName className="text-sm font-bold text-[#0B1215]">
+                                                            SAMIRSAIN
+                                                        </CreditCardName>
+                                                    </div>
+                                                    <div className="space-y-1">
+                                                        <p className="text-[10px] text-gray-500 uppercase tracking-widest font-semibold">Expires</p>
+                                                        <CreditCardExpiry className="text-sm font-bold text-[#0B1215]">
+                                                            12/28
+                                                        </CreditCardExpiry>
+                                                    </div>
+                                                    <CreditCardServiceProvider type="Visa" className="h-8 !relative !bottom-auto !right-auto text-[#0B1215]" />
+                                                </div>
+                                            </div>
+                                        </div>
+                                    </CreditCardFront>
+
+                                    <CreditCardBack className="bg-[#1a2327] border border-white/10 shadow-2xl">
+                                        <CreditCardMagStripe />
+                                        <div className="w-full h-full p-6 flex flex-col pt-16">
+                                            <div className="bg-white/90 h-10 w-full mb-4 flex items-center justify-end px-4">
+                                                <CreditCardCvv className="text-black font-bold">123</CreditCardCvv>
+                                            </div>
+                                            <div className="mt-auto text-gray-400 text-[10px] leading-relaxed">
+                                                <p>This card is property of Credify Bank. If found, please return to any Credify branch or call support immediately.</p>
+                                                <p className="mt-2">Authorized Signature - Not valid unless signed.</p>
+                                            </div>
+                                            <div className="mt-4 flex justify-end">
+                                                <Image
+                                                    src="/credify-logo.png"
+                                                    alt="Credify"
+                                                    width={60}
+                                                    height={24}
+                                                    className="h-5 w-auto object-contain opacity-50"
+                                                />
+                                            </div>
+                                        </div>
+                                    </CreditCardBack>
+                                </CreditCardFlipper>
+                            </CreditCard>
                         </div>
                     </motion.div>
                 </div>
